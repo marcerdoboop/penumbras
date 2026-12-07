@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penumbra — Plantas para la luz que tienes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Penumbra</a>
+      <nav aria-label="Navegación principal" class="main-nav">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="plantas.html">Plantas</a></li>
+          <li><a href="cuidados.html">Cuidados</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- A. Portada -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Plantas para la luz que tienes</h1>
+          <p class="lead-text">Mira tu ventana, reconoce tu luz y elige una planta que pueda vivir contigo.</p>
+          <a href="plantas.html" class="btn-primary">Ver plantas</a>
+        </div>
+        <div class="hero-media">
+          <img
+            src="img/portada.png"
+            alt="Planta de interior frondosa recibiendo luz natural junto a una ventana de departamento"
+            width="900"
+            height="600"
+            class="img-3-2">
+        </div>
+      </div>
+    </section>
+
+    <!-- B. Franjas de luz -->
+    <section aria-labelledby="titulo-luz" class="light-bands-section">
+      <div class="container section-header">
+        <h2 id="titulo-luz">¿Cuánta luz entra en tu casa?</h2>
+      </div>
+      <div class="light-bands">
+        <a href="plantas.html#poca" class="light-band band-dark">
+          <div class="container band-inner">
+            <h3 class="band-title">Poca luz</h3>
+            <p class="band-desc">Lejos de la ventana, o con una ventana que da a un muro.</p>
+          </div>
+        </a>
+        <a href="plantas.html#media" class="light-band band-mid">
+          <div class="container band-inner">
+            <h3 class="band-title">Luz media</h3>
+            <p class="band-desc">Cerca de una ventana, sin sol directo.</p>
+          </div>
+        </a>
+        <a href="plantas.html#mucha" class="light-band band-light">
+          <div class="container band-inner">
+            <h3 class="band-title">Mucha luz</h3>
+            <p class="band-desc">Junto a una ventana amplia, con luz filtrada.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- C. Riego -->
+    <section aria-labelledby="titulo-riego-home" class="watering-section">
+      <div class="container watering-grid">
+        <div class="watering-media">
+          <img
+            src="img/riego.png"
+            alt="Mano comprobando la humedad del sustrato de una maceta antes de regar"
+            width="900"
+            height="600"
+            loading="lazy"
+            class="img-3-2">
+        </div>
+        <div class="watering-content">
+          <h2 id="titulo-riego-home">Regar de más también mata</h2>
+          <p>Antes de regar, toca la tierra. Es la forma más simple de saber si tu planta necesita agua.</p>
+          <a href="cuidados.html#riego" class="link-editorial">Aprender a regar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Penumbra. Guía de plantas de interior.</p>
+      <p>Proyecto académico de Interacción Humano-Computadora.</p>
+    </div>
+  </footer>
+</body>
+</html>
