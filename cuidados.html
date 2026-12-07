@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuidados básicos — Penumbra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">Penumbra</a>
+      <nav aria-label="Navegación principal" class="main-nav">
+        <ul class="nav-list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="plantas.html">Plantas</a></li>
+          <li><a href="cuidados.html" aria-current="page">Cuidados</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- A. Introducción -->
+    <section class="page-intro">
+      <div class="container">
+        <h1>Cuidar es observar</h1>
+        <p class="lead-text">Tres hábitos bastan para empezar.</p>
+      </div>
+    </section>
+
+    <!-- B. Tres hábitos -->
+    <section aria-label="Hábitos esenciales de cuidado" class="habits-section">
+      <div class="container habits-list">
+        <article id="riego" class="habit-row">
+          <div class="habit-number" aria-hidden="true">01</div>
+          <h2 class="habit-title">Toca antes de regar</h2>
+          <p class="habit-desc">Introduce un dedo unos tres centímetros en la tierra. Compara lo que sientes con la indicación de tu planta.</p>
+        </article>
+
+        <article id="luz" class="habit-row">
+          <div class="habit-number" aria-hidden="true">02</div>
+          <h2 class="habit-title">Observa la sombra</h2>
+          <p class="habit-desc">A mediodía, pon la mano entre la ventana y la planta. Una sombra nítida indica mucha luz; una difusa, luz media; una casi invisible, poca luz.</p>
+        </article>
+
+        <article id="maceta" class="habit-row">
+          <div class="habit-number" aria-hidden="true">03</div>
+          <h2 class="habit-title">Deja salir el agua</h2>
+          <p class="habit-desc">Usa una maceta con agujeros y vacía el plato después de regar.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- C. Señales de alerta -->
+    <section aria-labelledby="titulo-alertas" class="alerts-section">
+      <div class="container alerts-grid">
+        <div class="alerts-header">
+          <h2 id="titulo-alertas">Señales de alerta</h2>
+        </div>
+        <div class="alerts-accordion">
+          <details class="alert-item">
+            <summary>Hojas amarillas</summary>
+            <p>Suele ser exceso de agua. Revisa la tierra antes de volver a regar.</p>
+          </details>
+
+          <details class="alert-item">
+            <summary>Puntas secas</summary>
+            <p>Puede faltar humedad o riego. Aleja la planta de calefactores y aire acondicionado.</p>
+          </details>
+
+          <details class="alert-item">
+            <summary>Tallos largos y débiles</summary>
+            <p>Busca más luz. Acerca la planta a la ventana poco a poco.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Cierre / Acción -->
+    <section class="cta-section">
+      <div class="container">
+        <a href="plantas.html" class="btn-primary">Encontrar mi planta</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Penumbra. Guía de plantas de interior.</p>
+      <p>Proyecto académico de Interacción Humano-Computadora.</p>
+    </div>
+  </footer>
+</body>
+</html>
