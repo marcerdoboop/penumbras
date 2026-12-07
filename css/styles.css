@@ -1,0 +1,695 @@
+/* ==========================================================================
+   VARIABLES DE DISEÑO (Colores, Tipografía, Espacios y Curvas)
+   ========================================================================== */
+:root {
+  /* Paleta estricta: 60% / 30% / 10% + escala de luz */
+  --color-bg: #F4F7F5;
+  --color-ink: #16342A;
+  --color-mid: #BFD0C5;
+  --color-accent: #DDF05A;
+
+  /* Bordes estructurales derivados de la tinta */
+  --border-dark: rgba(22, 52, 42, 0.22);
+  --border-light: rgba(244, 247, 245, 0.25);
+
+  /* Tipografía */
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --text-body: clamp(1.0625rem, 1vw + 0.85rem, 1.125rem); /* 17px a 18px */
+  --text-h1: clamp(2.75rem, 7vw, 6.5rem);
+  --text-h2: clamp(1.875rem, 3.8vw, 3.25rem);
+  --text-h3: clamp(1.375rem, 2.2vw, 1.875rem);
+
+  /* Ritmo espacial */
+  --gutter: clamp(20px, 5vw, 64px);
+  --container-max: 1360px;
+  --section-space: clamp(72px, 10vw, 144px);
+  --header-height: 76px;
+
+  /* Curvas y tiempos de transición */
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-color: 150ms;
+  --duration-press: 140ms;
+  --duration-enter: 500ms;
+}
+
+/* ==========================================================================
+   RESET Y BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+h1, h2, h3, p, ul, dl, dd, dt {
+  margin: 0;
+}
+
+/* Anclas con margen superior para no quedar ocultas */
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+/* Foco de teclado de alto contraste */
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* ==========================================================================
+   ACCESIBILIDAD: SALTAR AL CONTENIDO
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--gutter);
+  z-index: 1000;
+  padding: 12px 20px;
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--color-ink);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ==========================================================================
+   CUADRÍCULA Y CONTENEDOR
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ==========================================================================
+   ENCABEZADO COMÚN
+   ========================================================================== */
+.site-header {
+  border-bottom: 1px solid var(--border-dark);
+  background-color: var(--color-bg);
+}
+
+.header-inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 36px);
+}
+
+.nav-list a {
+  color: var(--color-ink);
+  text-decoration: none;
+  font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  padding-top: 3px;
+  transition: border-color var(--duration-color) ease;
+}
+
+.nav-list a[aria-current="page"] {
+  border-bottom-color: var(--color-ink);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA Y BOTONES
+   ========================================================================== */
+h1 {
+  font-size: var(--text-h1);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  max-width: 15ch;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  max-width: 22ch;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+p {
+  max-width: 65ch;
+}
+
+.lead-text {
+  margin-top: 24px;
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  line-height: 1.45;
+  max-width: 48ch;
+}
+
+/* Botón principal (10% #DDF05A sobre #16342A) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 28px;
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid var(--color-ink);
+  transition:
+    transform var(--duration-press) var(--ease-out-expo),
+    background-color var(--duration-color) ease,
+    color var(--duration-color) ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.link-editorial {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 24px;
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  padding-inline: 2px;
+  transition: background-color var(--duration-color) ease;
+}
+
+/* ==========================================================================
+   INDEX.HTML — SECCIÓN A: PORTADA
+   ========================================================================== */
+@keyframes heroEnter {
+  from {
+    opacity: 0.01;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-section {
+  padding-top: clamp(40px, 6vw, 80px);
+  padding-bottom: var(--section-space);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: end;
+  animation: heroEnter var(--duration-enter) var(--ease-out-expo) both;
+}
+
+.hero-content {
+  grid-column: 1 / 7;
+}
+
+.hero-content .btn-primary {
+  margin-top: 32px;
+}
+
+.hero-media {
+  grid-column: 7 / 13;
+}
+
+.img-3-2 {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.img-4-5 {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   INDEX.HTML — SECCIÓN B: FRANJAS DE LUZ
+   ========================================================================== */
+.light-bands-section {
+  padding-bottom: var(--section-space);
+}
+
+.section-header {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.light-bands {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-dark);
+}
+
+.light-band {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  padding-block: clamp(32px, 5vw, 56px);
+  border-bottom: 1px solid var(--border-dark);
+  transition: background-color var(--duration-color) ease;
+}
+
+.band-inner {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  transition: transform 320ms var(--ease-out-expo);
+}
+
+.band-title {
+  grid-column: 1 / 5;
+}
+
+.band-desc {
+  grid-column: 5 / 12;
+  max-width: 55ch;
+}
+
+/* Escala progresiva de luz */
+.band-dark {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.band-mid {
+  background-color: var(--color-mid);
+  color: var(--color-ink);
+}
+
+.band-light {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.light-band:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: -3px;
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+/* ==========================================================================
+   INDEX.HTML — SECCIÓN C: RIEGO (Composición asimétrica invertida)
+   ========================================================================== */
+.watering-section {
+  padding-bottom: var(--section-space);
+}
+
+.watering-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+}
+
+.watering-media {
+  grid-column: 1 / 8;
+}
+
+.watering-content {
+  grid-column: 8 / 13;
+}
+
+.watering-content p {
+  margin-top: 20px;
+}
+
+/* ==========================================================================
+   PLANTAS.HTML — INTRODUCCIÓN Y ANCLAS
+   ========================================================================== */
+.page-intro {
+  padding-top: clamp(48px, 7vw, 96px);
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+
+.anchor-nav {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.anchor-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--color-ink);
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  text-decoration: none;
+  font-weight: 600;
+  transition:
+    background-color var(--duration-color) ease,
+    transform var(--duration-press) var(--ease-out-expo);
+}
+
+.anchor-link:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   PLANTAS.HTML — GRUPOS DE LUZ Y FICHAS
+   ========================================================================== */
+.light-group {
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--border-dark);
+}
+
+.group-dark {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.group-mid {
+  background-color: var(--color-mid);
+  color: var(--color-ink);
+}
+
+.group-light {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.group-title {
+  margin-bottom: clamp(36px, 5vw, 64px);
+}
+
+.plants-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(40px, 5vw, 64px);
+}
+
+.plant-item {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+}
+
+.plant-info {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.plant-desc {
+  margin-top: 10px;
+}
+
+/* Datos siempre visibles en el mismo orden */
+.plant-specs {
+  margin-top: 24px;
+  border-top: 1px solid currentColor;
+}
+
+.spec-row {
+  padding-block: 14px;
+  border-bottom: 1px solid currentColor;
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+}
+
+.spec-row dt {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   CUIDADOS.HTML — HÁBITOS Y SEÑALES DE ALERTA
+   ========================================================================== */
+.habits-section {
+  padding-bottom: var(--section-space);
+}
+
+.habits-list {
+  border-top: 1px solid var(--border-dark);
+}
+
+.habit-row {
+  padding-block: clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--border-dark);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  align-items: baseline;
+}
+
+.habit-number {
+  grid-column: 1 / 2;
+  font-weight: 700;
+}
+
+.habit-title {
+  grid-column: 2 / 6;
+}
+
+.habit-desc {
+  grid-column: 6 / 12;
+}
+
+/* Señales de alerta con <details> y <summary> */
+.alerts-section {
+  padding-bottom: var(--section-space);
+}
+
+.alerts-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
+.alerts-header {
+  grid-column: 1 / 5;
+}
+
+.alerts-accordion {
+  grid-column: 6 / 13;
+  border-top: 1px solid var(--border-dark);
+}
+
+.alert-item {
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.alert-item summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 60px;
+  padding-block: 16px;
+  font-size: var(--text-h3);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.alert-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.alert-item summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.alert-item[open] summary::after {
+  content: "−";
+}
+
+.alert-item p {
+  padding-bottom: 24px;
+}
+
+.cta-section {
+  padding-bottom: var(--section-space);
+}
+
+/* ==========================================================================
+   PIE DE PÁGINA COMÚN
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+  padding-block: clamp(40px, 6vw, 64px);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+/* ==========================================================================
+   INTERACCIONES DE PUNTERO FINO (@media hover)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .nav-list a:hover {
+    border-bottom-color: var(--color-ink);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+
+  .link-editorial:hover {
+    background-color: var(--color-accent);
+  }
+
+  .anchor-link:hover {
+    background-color: var(--color-accent);
+  }
+
+  .light-band:hover .band-inner {
+    transform: translateX(8px);
+  }
+
+  .band-light:hover {
+    background-color: var(--color-accent);
+  }
+
+  .alert-item summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE: 768px O MENOS (Una columna, sin hamburguesa, 360px seguro)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 10px;
+    gap: 8px 16px;
+  }
+
+  .nav-list {
+    gap: 16px;
+  }
+
+  .hero-grid,
+  .band-inner,
+  .watering-grid,
+  .plants-grid,
+  .habit-row,
+  .alerts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content,
+  .hero-media,
+  .band-title,
+  .band-desc,
+  .watering-media,
+  .watering-content,
+  .plant-item,
+  .habit-number,
+  .habit-title,
+  .habit-desc,
+  .alerts-header,
+  .alerts-accordion {
+    grid-column: 1 / -1;
+  }
+
+  .spec-row {
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+  }
+}
+
+/* ==========================================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-grid {
+    animation: none;
+  }
+
+  .btn-primary:active,
+  .anchor-link:active,
+  .light-band:hover .band-inner {
+    transform: none;
+  }
+}
